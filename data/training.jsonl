@@ -1,0 +1,10 @@
+{"input":"Fridge not cooling, near Lotus Park, 9 am","output":{"problem":"Fridge not cooling","landmark":"near Lotus Park","slot":"09:00","intent":"visit"}}
+{"input":"पंखा नहीं चलता, मंदिर के पास, सुबह 9 बजे","output":{"problem":"पंखा नहीं चलता","landmark":"मंदिर के पास","slot":"09:00","intent":"visit"}}
+{"input":"AC leaking, opposite Sun School, 11 am","output":{"problem":"AC leaking","landmark":"opposite Sun School","slot":"11:00","intent":"visit"}}
+{"input":"फ्रिज खराब है, स्कूल के सामने, दोपहर 2 बजे","output":{"problem":"फ्रिज खराब है","landmark":"स्कूल के सामने","slot":"14:00","intent":"visit"}}
+{"input":"Oven not heating, near River Mall, 4 pm","output":{"problem":"Oven not heating","landmark":"near River Mall","slot":"16:00","intent":"visit"}}
+{"input":"मशीन में जलने की गंध है","output":{"problem":"मशीन में जलने की गंध है","landmark":null,"slot":null,"intent":"urgent"}}
+{"input":"Actually, I will not be home","output":{"problem":null,"landmark":null,"slot":null,"intent":"unavailable"}}
+{"input":"शायद दोपहर में आना","output":{"problem":null,"landmark":null,"slot":null,"intent":"unclear"}}
+{"input":"Do not call me again","output":{"problem":null,"landmark":null,"slot":null,"intent":"opt_out"}}
+{"input":"मुझे फोन मत करना","output":{"problem":null,"landmark":null,"slot":null,"intent":"opt_out"}}

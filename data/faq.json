@@ -1,0 +1,7 @@
+[
+  {"id":"P1","terms":["visit fee","visit charge","inspection fee","inspection cost","inspection charge","विजिट चार्ज","जांच शुल्क","जाँच शुल्क"],"answer":"The inspection visit costs ₹299. Parts and repairs are separate."},
+  {"id":"P2","terms":["cleaning fee","cleaning cost","cleaning charge","सफाई शुल्क"],"answer":"Basic filter cleaning costs ₹149 extra, with your approval."},
+  {"id":"F1","terms":["payment methods","pay by upi","accept upi","भुगतान","यूपीआई"],"answer":"We accept cash or UPI after the visit."},
+  {"id":"F2","terms":["time slots","visit hours","service hours","कौन से स्लॉट"],"answer":"Our two-hour windows start at 09:00, 11:00, 14:00 and 16:00 IST."},
+  {"id":"F3","terms":["technician id","verify the technician","पहचान पत्र"],"answer":"Ask to see the technician's staff ID before entry."}
+]

@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit desk · Repair operations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f35;background:#f3f6f4;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:#102f34;color:white}header>div,main{max-width:1290px;padding:0 38px;margin:auto}
+header>div,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div{height:76px}
+.logo{font-size:23px;font-weight:700;letter-spacing:-.8px}.logo b{color:#70e1c9}small,.tag{font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase}
+header small{color:#b3d9d4;margin-left:auto}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:0;padding:10px 14px;border-radius:7px}
+nav{padding:19px 0;gap:5px}nav button{font-weight:600;color:#53656a}button.active,button:hover{background:#d4eee7;color:#005a4f}
+h1{font-size:32px;letter-spacing:-1.2px;margin:0 0 5px}h2{font-size:20px;margin:0 0 15px}p{margin:4px 0 15px}
+.muted{color:#50676d}.row{justify-content:space-between}.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.card,table{background:white;border:1px solid #d6e1df;border-radius:13px;padding:21px;overflow:auto}
+table{width:100%;border-spacing:0;padding:0;text-align:left;margin:12px 0}
+th,td{padding:13px 17px;border-bottom:1px solid #e1e9e6}tr:last-child td{border:0}
+th{font-size:13px;color:#50676d;background:#e8eeec}td span{display:block;color:#557077;font-size:14px}
+.tag{display:inline-block;background:#dcf4ec;color:#096255;border-radius:6px;padding:5px 9px;font-size:11px}
+.warn{background:#fff0d8;color:#8a4e0a}.urgent{background:#ffe3df;color:#a13122}
+.stat{flex:1;padding:13px 20px}.stat b{font-size:28px;margin-right:10px;color:#0d6358}
+pre{font:15px/1.55 Consolas,"DejaVu Sans Mono",monospace;white-space:pre-wrap;word-break:break-word;background:#16373d;color:#ecf8f5;padding:18px;border-radius:10px;margin:6px 0 15px}
+.chat{padding:11px 15px;background:#edf3f3;border-radius:10px;margin:8px 35px 8px 0}.customer{margin:8px 0 8px 35px;background:#dbf4ed}
+aside{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0}aside button{background:white;border:1px solid #d5dfdd;padding:6px 13px}
+footer{color:#536970;padding:16px 0 30px;font-size:13px}section{min-height:465px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}header>div,main{padding:0 14px}header small{font-size:9px}nav button{padding:7px}section{overflow:auto}.stat{min-width:130px}}
+</style>
+<header><div><div class="logo"><b>◒</b> Visit desk</div> <small id="mode"></small></div></header>
+<main><nav></nav><section></section><footer>SHRAMII &nbsp; / &nbsp; AI/ML internship assignment &nbsp; · &nbsp; Lalit Chaudhari &nbsp; · &nbsp; Mock customers only</footer></main>
+<script>
+const D=/*DATA*/;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pre=x=>'<pre>'+esc(typeof x==='string'?x:JSON.stringify(x,null,2))+'</pre>';
+const card=x=>'<div class="card">'+x+'</div>';
+const badge=(x,c='')=>'<b class="tag '+c+'">'+esc(x.replaceAll('_',' '))+'</b>';
+const title=(a,b)=>'<h1>'+a+'</h1><p class="muted">'+b+'</p>';
+const table=(heads,rs)=>'<table><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rs.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+const tags=r=>badge(r.code,r.code==='urgent'?'urgent':r.human?'warn':'');
+const names=['Dispatch','Call log','Human review','8 test cases','PostgreSQL','MongoDB'];
+document.querySelector('#mode').textContent=D.day+'  /  IST   ·   '+(D.model==='live'?'Live model':D.model==='local'?'Local LLM':'Rule-based extraction')+'   ·   Text simulation';
+function dispatch(){
+ const counts=[[10,'Booked initially'],[D.schedule.length,'Dispatches'],[D.rows.filter(r=>r.code==='waitlist').length,'From waiting list'],[D.human.length,'For review']];
+ return title('Tomorrow’s dispatch','Only confirmed visits appear here. Review holds still reserve capacity.')+
+ '<div class="row">'+counts.map(([n,t])=>'<div class="card stat"><b>'+n+'</b>'+t+'</div>').join('')+'</div>'+
+ table(['Start · IST',...Object.values(D.techs)],D.times.map(t=>[t,...Object.values(D.techs).map(n=>{
+ const r=D.schedule.find(x=>x.technician===n&&x.slot===t);
+ return r?'<b>'+esc(r.customer)+'</b><span>'+esc(r.outcome)+'</span>':'<span>—</span>'})]))+
+ '<p class="muted">Pre-approved waiting customers take released windows in queue order. A dash means no dispatch.</p>'}
+function calls(i){
+ const r=D.rows[i];
+ return title('Call log','Select a customer to inspect the transcript and decision.')+'<aside>'+D.rows.map((v,k)=>'<button class="'+(i===k?'active':'')+'" onclick="show(1,'+k+')">'+D.names[v.customer]+'</button>').join('')+'</aside>'+
+ '<div class="grid">'+card('<h2>'+D.names[r.customer]+'</h2>'+r.transcript.map(x=>'<div class="chat '+(x.startsWith('Customer:')?'customer':'')+'">'+esc(x)+'</div>').join('')+(!r.transcript.length?'No outbound call.':''))+
+ card('<h2>Decision &nbsp;'+tags(r)+'</h2><p>'+esc(r.reason)+'</p>'+(r.source?'<p>Price list evidence &nbsp;'+badge(r.source)+'</p>':'')+'<h2>Extracted details</h2>'+pre(r.details||null)+(r.slot?'<p>'+D.techs[r.slot[0]]+' &nbsp; / &nbsp; '+r.slot[1]+' IST</p>':''))+'</div>'}
+function reviews(){
+ return title('Human review','These visits are on hold. The urgent queue takes priority.')+table(['Priority','Customer','Outcome','Reason'],[...D.human].sort((a,b)=>b.priority.localeCompare(a.priority)).map(r=>[badge(r.priority,r.priority==='urgent'?'urgent':''),r.name,tags(r),esc(r.reason)]))}
+function checks(){
+ return title('Eight independent test calls','Each starts with ten reservations. Assertions check the outcome and handoff.')+
+ table(['#','Customer response','Decision','Reason for review'],D.checks.map((r,i)=>[i+1,esc(r.question||r.text||r.key||'No answer'),tags(r),esc(r.reason)]))}
+function sql(){
+ return title('PostgreSQL  /  Dispatch query','The database enforces one customer per technician, date and start time.')+
+ '<div class="grid"><div>'+pre(D.sql)+pre(D.schema.slice(D.schema.indexOf('CREATE TABLE IF NOT EXISTS schedule'),D.schema.indexOf('CREATE TABLE IF NOT EXISTS audit')))+'</div><div>'+table(['Technician','Start','Customer','Result'],D.schedule.map(r=>[r.technician,r.slot,r.customer,tags({code:r.outcome})]))+'</div></div><details><summary>Complete table schema</summary>'+pre(D.schema)+'</details>'}
+function mongo(){
+ return title('MongoDB  /  Call evidence','Saved documents include the transcript, structured details and decision.')+
+ '<div class="grid"><div><h2>One saved document</h2>'+pre(D.example)+'</div><div><h2>Find handoffs in this batch</h2>'+pre('db.calls.find({\n  batch: "'+D.batch+'",\n  human: true\n}, { name: 1, code: 1, priority: 1, _id: 0 })')+table(['Customer','Decision','Priority'],D.human.map(r=>[r.name,tags(r),r.priority]))+'</div></div>'}
+function show(k,i=0){document.querySelector('nav').innerHTML=names.map((x,j)=>'<button class="'+(j===k?'active':'')+'" onclick="show('+j+')">'+x+'</button>').join('');document.querySelector('section').innerHTML=[dispatch,calls,reviews,checks,sql,mongo][k](i)}
+show(0)
+</script></html>

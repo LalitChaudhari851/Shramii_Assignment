@@ -1,0 +1,23 @@
+digraph Visits {
+ graph [bgcolor="#f5f9f8",pad=0.3,nodesep=0.55,ranksep=0.45,fontname="DejaVu Sans Bold",fontcolor="#153d40",fontsize=19,label="Repair visits  /  LangGraph routing\n ",labelloc=t]
+ node [shape=box,style="rounded,filled",fillcolor="#e2f4ef",color="#89beb0",margin="0.21,0.13",fontname="DejaVu Sans",fontsize=12,fontcolor="#123d3d"]
+ edge [color="#56817f",fontname="DejaVu Sans",fontcolor="#385c61",fontsize=10,arrowsize=0.7]
+ start [label="10 reservations  ·  one call per graph run",fillcolor="#133b40",fontcolor="white"]
+ calling [label="1   Calling agent\nRecord keypad input or no answer"]
+ detail [label="2   Detail agent\nHindi or English → validated JSON"]
+ knowledge [label="FAQ and price list\nRetrieve evidence or abstain"]
+ decision [label="3   Decision agent\nCheck safety, consent and capacity"]
+ handoff [label="Human handoff\nHold slot and assign priority",fillcolor="#ffeed8",color="#ddb580"]
+ end [label="Return decision + reason to day planner"]
+ fill [label="Fill released slots from eligible waiting list\nCommit schedule and audit outbox → MongoDB",fillcolor="#133b40",fontcolor="white"]
+ start->calling
+ calling->detail [label=" 1 or 3"]
+ calling->decision [label=" 2, wrong key\n or no answer"]
+ detail->knowledge [label=" question"]
+ detail->decision [label=" direct"]
+ knowledge->decision
+ decision->handoff [label=" review needed"]
+ decision->end [label=" confirm, move\n or cancel"]
+ handoff->end
+ end->fill [label=" after all calls"]
+}

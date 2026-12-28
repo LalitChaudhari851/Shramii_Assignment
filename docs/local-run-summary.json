@@ -1,0 +1,94 @@
+[
+  {
+    "name": "RunnableSequence",
+    "type": "chain",
+    "id": "01a2bdb0-1442-7096-a81d-26c712491ff6",
+    "start": "2026-12-28 17:26:03.074556+00:00",
+    "end": "2026-12-28 17:26:08.819537+00:00",
+    "error": null,
+    "children": [
+      {
+        "name": "PromptTemplate",
+        "type": "prompt",
+        "id": "01a2bdb0-1443-77b6-9e5a-48108ea38596",
+        "start": "2026-12-28 17:26:03.075068+00:00",
+        "end": "2026-12-28 17:26:03.075454+00:00",
+        "error": null,
+        "children": []
+      },
+      {
+        "name": "LocalJSON",
+        "type": "llm",
+        "id": "01a2bdb0-1443-77b6-9e5a-481199ce18a5",
+        "start": "2026-12-28 17:26:03.075874+00:00",
+        "end": "2026-12-28 17:26:08.818007+00:00",
+        "error": null,
+        "children": []
+      },
+      {
+        "name": "PydanticOutputParser",
+        "type": "parser",
+        "id": "01a2bdb0-2ab2-7584-8891-7142c8cb0b2c",
+        "start": "2026-12-28 17:26:08.818369+00:00",
+        "end": "2026-12-28 17:26:08.819496+00:00",
+        "error": null,
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "RunnableSequence",
+    "type": "chain",
+    "id": "01a2bdb0-2ab6-701e-bc7d-f8996cac2234",
+    "start": "2026-12-28 17:26:08.822219+00:00",
+    "end": "2026-12-28 17:26:10.681824+00:00",
+    "error": null,
+    "children": [
+      {
+        "name": "PromptTemplate",
+        "type": "prompt",
+        "id": "01a2bdb0-2ab6-701e-bc7d-f89a04e296f9",
+        "start": "2026-12-28 17:26:08.822560+00:00",
+        "end": "2026-12-28 17:26:08.822853+00:00",
+        "error": null,
+        "children": []
+      },
+      {
+        "name": "LocalJSON",
+        "type": "llm",
+        "id": "01a2bdb0-2ab7-718f-a7eb-1438be735bd9",
+        "start": "2026-12-28 17:26:08.823162+00:00",
+        "end": "2026-12-28 17:26:10.681135+00:00",
+        "error": null,
+        "children": []
+      },
+      {
+        "name": "PydanticOutputParser",
+        "type": "parser",
+        "id": "01a2bdb0-31f9-7274-bd1b-8a1beae7c07f",
+        "start": "2026-12-28 17:26:10.681439+00:00",
+        "end": "2026-12-28 17:26:10.681803+00:00",
+        "error": null,
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "01-confirm-with-price",
+    "type": "chain",
+    "id": "01a2bdb0-13c6-7090-8abb-6c88197937d4",
+    "start": "2026-12-28 17:26:02.950711+00:00",
+    "end": "2026-12-28 17:26:10.682963+00:00",
+    "error": null,
+    "children": []
+  },
+  {
+    "name": "02-invalid-webhook-array",
+    "type": "chain",
+    "id": "01a2bdb0-31fb-7650-aae7-a92826768228",
+    "start": "2026-12-28 17:26:10.683172+00:00",
+    "end": "2026-12-28 17:26:10.691911+00:00",
+    "error": "TypeError('Invalid keypad payload: expected one string or null')Traceback (most recent call last):",
+    "children": []
+  }
+]
