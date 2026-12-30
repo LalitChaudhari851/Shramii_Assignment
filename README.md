@@ -8,7 +8,7 @@ A text simulation of a repair confirmation call. Ten mock reservations, three te
 
 Download or clone this repository and open `docs/example.html` in a browser to inspect the recorded run. The report is self-contained and read-only. For a fresh run, follow the setup below.
 
-Demo:https://drive.google.com/file/d/1Md9qf0AhEja4wJIb3NhuVU787pg9RkAk/view?usp=drive_link
+Demo : https://drive.google.com/file/d/1J3vUZHEaRAvkrNcVGdXD9W5-ye772Y7b/view?usp=drive_link
 ## 1. Quick start
 
 Use Python 3.12 and run commands from the repository root. Windows PowerShell instructions follow. For macOS or Linux, create the environment with `python3.12 -m venv .venv`, use `source .venv/bin/activate` and copy the example with `cp .env.example .env`.
